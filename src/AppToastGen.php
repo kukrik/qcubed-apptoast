@@ -5,8 +5,7 @@
     use QCubed\Exception\Caller;
     use QCubed\Exception\InvalidCast;
     use QCubed\Project\Control\ControlBase;
-
-
+    
     /**
      * Abstract class AppToastGen provides the base structure for implementing a customizable toast notification system.
      * It extends ControlBase to leverage its control functionalities and adds specialized options for defining
@@ -52,6 +51,16 @@
          */
         public function parsePostData(): void
         {
+        }
+
+        /**
+         * Validates the required conditions or rules and returns a boolean result.
+         *
+         * @return bool True if validation passes, false otherwise.
+         */
+        public function validate(): bool
+        {
+            return true;
         }
 
         /**

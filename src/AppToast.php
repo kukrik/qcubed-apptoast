@@ -2,13 +2,9 @@
 
     namespace QCubed\Plugin;
 
-    require_once __DIR__ . '/AppToastGen.php';
-
     use QCubed\Project\Control\FormBase;
     use QCubed\Project\Control\ControlBase;
     use QCubed\Exception\Caller;
-    use QCubed\Exception\InvalidCast;
-    use QCubed\QString;
 
     /**
      * Class AppToast
