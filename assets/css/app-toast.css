@@ -1,0 +1,46 @@
+.app-toast {
+    padding: 10px 50px;
+    border-radius: 2px;
+    font-size: 16px;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    max-width: min(520px, 92vw);
+    white-space: normal;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.app-toast--info {
+    background: rgba(0, 83, 156, 0.9);
+    color: #ffffff;
+    border-color: rgba(0, 83, 156, 0.9);
+}
+
+.app-toast--success {
+    background: rgba(47, 150, 1, 0.8);
+    color: #ffffff;
+    border-color: rgba(22, 163, 74, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.app-toast--warning {
+    background: rgba(245, 158, 11, 0.9);
+    color: #ffffff;
+    border-color: rgba(245, 158, 11, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.app-toast--error {
+    background: rgba(220, 38, 38, 0.8);
+    color: #ffffff;
+    border-color: rgba(220, 38, 38, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.app-toast .toast-close {
+    color: #ffffff;
+    opacity: 0.65;
+}
+
+.app-toast .toast-close:hover {
+    opacity: 1;
+}
