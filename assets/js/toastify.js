@@ -154,7 +154,7 @@
 
           avatarElement.className = "toastify-avatar";
 
-          if (this.options.position == "left" || this.options.positionLeft === true) {
+          if (this.options.position === "left" || this.options.positionLeft === true) {
             // Adding close icon on the left of content
             divElement.appendChild(avatarElement);
           } else {
@@ -188,7 +188,7 @@
 
         // Adding the close icon to the toast element
         // Display on the right if screen width is less than or equal to 360px
-        if ((this.options.position == "left" || this.options.positionLeft === true) && width > 360) {
+        if ((this.options.position === "left" || this.options.positionLeft === true) && width > 360) {
           // Adding close icon on the left of content
           divElement.insertAdjacentElement("afterbegin", closeElement);
         } else {
@@ -253,8 +253,8 @@
         var x = getAxisOffsetAValue("x", this.options);
         var y = getAxisOffsetAValue("y", this.options);
 
-        var xOffset = this.options.position == "left" ? x : "-" + x;
-        var yOffset = this.options.gravity == "toastify-top" ? y : "-" + y;
+        var xOffset = this.options.position === "left" ? x : "-" + x;
+        var yOffset = this.options.gravity === "toastify-top" ? y : "-" + y;
 
         divElement.style.transform = "translate(" + xOffset + "," + yOffset + ")";
 

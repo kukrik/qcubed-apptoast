@@ -6,7 +6,7 @@ The **AppToast plugin** is a lightweight wrapper around the excellent **Toastify
 
 Unlike many existing QCubed plugins, this component demonstrates that **QCubed-4 can seamlessly integrate modern Vanilla JavaScript libraries**, without relying on jQuery.
 
-The plugin provides a simple QCubed API while delegating rendering, animation and stacking to Toastify JS.
+The plugin provides a simple QCubed API while Toastify JS handles rendering, animations, and toast stacking.
 
 ![AppToast screenshot](screenshot/app-toast.png?raw=true)
 
@@ -53,10 +53,24 @@ composer require kukrik/qcubed-apptoast
 ## Basic usage
 
 ```php
-$objToast = new AppToast($this);
+$this->objToast = new AppToast($this);
 
-$objToast->Type = 'warning';
-$objToast->Text = 'Please enter at least 3 characters.';
+$this->objToast->Type = 'warning';
+$this->objToast->Position = 'center';
+$this->objToast->Text = 'Please enter at least 3 characters.';
+
+// Display the toast notification
+$this->objToast->showToast();
+```
+### Example
+
+```php
+protected function btnSearch_Click(ActionParams $params): void
+{
+    $this->objToast->Type = 'warning';
+    $this->objToast->Text = 'Please enter at least 3 characters.';
+    $this->objToast->showToast();
+}
 ```
 
 Available toast types:

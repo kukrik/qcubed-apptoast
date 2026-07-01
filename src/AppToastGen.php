@@ -5,6 +5,7 @@
     use QCubed\Exception\Caller;
     use QCubed\Exception\InvalidCast;
     use QCubed\Project\Control\ControlBase;
+    use QCubed\Project\Application;
     
     /**
      * Abstract class AppToastGen provides the base structure for implementing a customizable toast notification system.
@@ -29,10 +30,10 @@
         protected int $intDuration = 3500;
         protected string $strGravity = 'top';
         protected string $strPosition = 'right';
-        protected bool $blnClose = true;
+        protected bool $blnClose = false;
         protected bool $blnStopOnFocus = true;
         protected bool $blnEscapeMarkup = true;
-        protected array $arrOffset = ['x' => 20, 'y' => 20];
+        protected array $arrOffset = ['x' => 0, 'y' => 0];
 
         /**
          * Generates and returns the HTML representation of the control.
@@ -82,30 +83,40 @@
         }
 
         /**
-         * Generates and returns the end-script string, optionally appending a toast notification script if applicable.
+         * Displays a toast notification with specified text and type.
+         * Ensures the text is not empty and determines the type of notification
+         * based on predefined categories. Executes the relevant JavaScript
+         * to display the toast notification in the application.
          *
-         * @return string The JavaScript code to be executed at the end of the script, including toast notification logic if a message is set.
+         * @return void
+         * @throws Caller
          */
-        public function getEndScript(): string
+        public function showToast(): void
         {
-            $strJS = parent::getEndScript();
-
             if (trim($this->strText) === '') {
-                return $strJS;
+                return;
             }
 
             $type = in_array($this->strType, ['success', 'warning', 'error', 'info'], true)
                 ? $this->strType
                 : 'info';
 
-            $strJS .= sprintf(
-                'if (window.AppToast) { window.AppToast.%s(%s, %s); }',
-                $type,
-                json_encode($this->strText, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-                json_encode($this->getAppToastOptions(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+            $options = json_encode(
+                $this->getAppToastOptions(),
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
             );
 
-            return $strJS;
+            $text = json_encode(
+                $this->strText,
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+            );
+
+            Application::executeJavaScript(sprintf(
+                'if (window.AppToast) { window.AppToast.%s(%s, %s); }',
+                $type,
+                $text,
+                $options
+            ));
         }
 
         /**
